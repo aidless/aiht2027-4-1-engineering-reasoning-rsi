@@ -1,0 +1,20 @@
+{
+  "code": "4.1",
+  "title": "工程推理评测集构建与基于 RSI 的能力提升探索",
+  "direction": "方向四 · 递归自我改进（RSI）",
+  "required_packages": [
+    "transformers",
+    "datasets",
+    "torch"
+  ],
+  "required_commands": [
+    "git"
+  ],
+  "required_paths": [
+    "data/papers",
+    "data/tasks"
+  ],
+  "hardware_notes": [
+    "核心评测可 CPU 起步；模型多轮评测需推理算力，额度待确认"
+  ]
+}
