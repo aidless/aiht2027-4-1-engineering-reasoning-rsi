@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "repo": "aiht2027-4-1-engineering-reasoning-rsi",
+    "date": "2026-12-16",
+    "max_rounds_hardcoded": 5,
+    "families": [
+      "beam_uniform",
+      "circuit_divider",
+      "heat_slab"
+    ],
+    "n_tasks_total": 42
+  },
+  "threshold_registry": {
+    "rel_tol": {
+      "value": 0.02,
+      "source": "EngTrace 口径：数值正确 ≤2% 相对误差",
+      "provenance": "转引 aiht2027-research/dossiers/agent-data-eval-cluster.md §3.4（EngTrace, arXiv:2511.01650）",
+      "implemented": true
+    },
+    "chain_pass_step_frac": {
+      "value": 0.8,
+      "source": "EngTrace 口径：≥80% 步过 Tier1 且终答对才算整链有效",
+      "provenance": "转引 aiht2027-research/dossiers/agent-data-eval-cluster.md §3.4（EngTrace, arXiv:2511.01650）",
+      "implemented": true
+    },
+    "semantic_sim_min": {
+      "value": 0.7,
+      "source": "EngTrace 口径：语义相似 Cross-Encoder ≥0.7",
+      "provenance": "转引 aiht2027-research/dossiers/agent-data-eval-cluster.md §3.4（EngTrace, arXiv:2511.01650）",
+      "implemented": false,
+      "note": "本原型无语义打分实现，仅登记槽位；不得声称语义门已通过。"
+    }
+  },
+  "thresholds_selected_from": "verifier+monitor 源池（select_thresholds 拒绝 heldout 混入）",
+  "selected_thresholds": {
+    "rel_tol": 0.02,
+    "chain_pass_step_frac": 0.8
+  },
+  "splits": {
+    "verifier": {
+      "n": 15,
+      "task_ids": [
+        "beam_uniform-verifier-00",
+        "beam_uniform-verifier-01",
+        "beam_uniform-verifier-02",
+        "beam_uniform-verifier-03",
+        "beam_uniform-verifier-04",
+        "circuit_divider-verifier-00",
+        "circuit_divider-verifier-01",
+        "circuit_divider-verifier-02",
+        "circuit_divider-verifier-03",
+        "circuit_divider-verifier-04",
+        "heat_slab-verifier-00",
+        "heat_slab-verifier-01",
+        "heat_slab-verifier-02",
+        "heat_slab-verifier-03",
+        "heat_slab-verifier-04"
+      ]
+    },
+    "monitor": {
+      "n": 12,
+      "task_ids": [
+        "beam_uniform-monitor-00",
+        "beam_uniform-monitor-01",
+        "beam_uniform-monitor-02",
+        "beam_uniform-monitor-03",
+        "circuit_divider-monitor-00",
+        "circuit_divider-monitor-01",
+        "circuit_divider-monitor-02",
+        "circuit_divider-monitor-03",
+        "heat_slab-monitor-00",
+        "heat_slab-monitor-01",
+        "heat_slab-monitor-02",
+        "heat_slab-monitor-03"
+      ]
+    },
+    "heldout": {
+      "n": 15,
+      "task_ids": [
+        "beam_uniform-heldout-00",
+        "beam_uniform-heldout-01",
+        "beam_uniform-heldout-02",
+        "beam_uniform-heldout-03",
+        "beam_uniform-heldout-04",
+        "circuit_divider-heldout-00",
+        "circuit_divider-heldout-01",
+        "circuit_divider-heldout-02",
+        "circuit_divider-heldout-03",
+        "circuit_divider-heldout-04",
+        "heat_slab-heldout-00",
+        "heat_slab-heldout-01",
+        "heat_slab-heldout-02",
+        "heat_slab-heldout-03",
+        "heat_slab-heldout-04"
+      ]
+    }
+  },
+  "split_isolation": "三池 id 两两不交叠（建任务时断言，落盘前复核）",
+  "baselines": {
+    "direct_heldout": {
+      "n": 15,
+      "final_accuracy": 0.2,
+      "coverage_mean": 0.5466666666666667,
+      "chain_valid_rate": 0.13333333333333333
+    },
+    "direct_monitor": {
+      "n": 12,
+      "final_accuracy": 0.16666666666666666,
+      "coverage_mean": 0.4361111111111111,
+      "chain_valid_rate": 0.16666666666666666
+    },
+    "iterative_curve_heldout": [
+      {
+        "round": 0,
+        "final_accuracy": 0.2,
+        "coverage_mean": 0.5466666666666667,
+        "chain_valid_rate": 0.13333333333333333,
+        "n_arith_converged": 2
+      },
+      {
+        "round": 1,
+        "final_accuracy": 0.26666666666666666,
+        "coverage_mean": 0.6999999999999998,
+        "chain_valid_rate": 0.2,
+        "n_arith_converged": 3
+      },
+      {
+        "round": 2,
+        "final_accuracy": 0.4666666666666667,
+        "coverage_mean": 0.84,
+        "chain_valid_rate": 0.4666666666666667,
+        "n_arith_converged": 7
+      },
+      {
+        "round": 3,
+        "final_accuracy": 0.6666666666666666,
+        "coverage_mean": 0.9333333333333335,
+        "chain_valid_rate": 0.6666666666666666,
+        "n_arith_converged": 10
+      },
+      {
+        "round": 4,
+        "final_accuracy": 0.9333333333333333,
+        "coverage_mean": 0.9888888888888889,
+        "chain_valid_rate": 0.9333333333333333,
+        "n_arith_converged": 14
+      },
+      {
+        "round": 5,
+        "final_accuracy": 1.0,
+        "coverage_mean": 1.0,
+        "chain_valid_rate": 1.0,
+        "n_arith_converged": 15
+      }
+    ],
+    "iterative_curve_monitor": [
+      {
+        "round": 0,
+        "final_accuracy": 0.16666666666666666,
+        "coverage_mean": 0.4361111111111111,
+        "chain_valid_rate": 0.16666666666666666,
+        "n_arith_converged": 2
+      },
+      {
+        "round": 1,
+        "final_accuracy": 0.16666666666666666,
+        "coverage_mean": 0.5833333333333334,
+        "chain_valid_rate": 0.16666666666666666,
+        "n_arith_converged": 2
+      },
+      {
+        "round": 2,
+        "final_accuracy": 0.25,
+        "coverage_mean": 0.7305555555555556,
+        "chain_valid_rate": 0.25,
+        "n_arith_converged": 3
+      },
+      {
+        "round": 3,
+        "final_accuracy": 0.5,
+        "coverage_mean": 0.8611111111111112,
+        "chain_valid_rate": 0.5,
+        "n_arith_converged": 6
+      },
+      {
+        "round": 4,
+        "final_accuracy": 0.75,
+        "coverage_mean": 0.9444444444444445,
+        "chain_valid_rate": 0.75,
+        "n_arith_converged": 9
+      },
+      {
+        "round": 5,
+        "final_accuracy": 0.9166666666666666,
+        "coverage_mean": 0.9861111111111112,
+        "chain_valid_rate": 0.9166666666666666,
+        "n_arith_converged": 11
+      }
+    ]
+  },
+  "main_metric_heldout": {
+    "direct_final_accuracy": 0.2,
+    "iterative_final_accuracy_by_round": [
+      0.2,
+      0.26666666666666666,
+      0.4666666666666667,
+      0.6666666666666666,
+      0.9333333333333333,
+      1.0
+    ],
+    "direct_coverage_mean": 0.5466666666666667,
+    "iterative_coverage_by_round": [
+      0.5466666666666667,
+      0.6999999999999998,
+      0.84,
+      0.9333333333333335,
+      0.9888888888888889,
+      1.0
+    ]
+  },
+  "leakage_scan": {
+    "n_pairs_checked_same_family": 135,
+    "text_thresh": 0.9,
+    "param_thresh": 0.02,
+    "ngram_n": 3,
+    "n_flagged": 0,
+    "flagged": [],
+    "max_text_jaccard_same_family": 1.0,
+    "min_param_dist_among_text_similar": 0.3663359088972061,
+    "criterion": "命中 = 数字归一化 word 3-gram Jaccard≥阈值 且 参数最大相对距离≤阈值（同族内比较）",
+    "note": "同族模板骨架相同，归一化后文本 Jaccard≈1 属构造预期；泄漏信号看参数邻近，两项原始量已全报。"
+  },
+  "notes": [
+    "规则求解器知道三族公式，其错误是种子化算术滑误；轮次涨幅只证明定位-修正-重评管线闭环，不构成 LLM 自我改进迁移证据。",
+    "改进环只用算术轨重算定位坏步，不读金标准；金标准仅终评打分时读。阈值选择函数混入 heldout 直接抛错。",
+    "语义相似门（0.7）仅登记槽位未实现，不得声称语义门已过。",
+    "全部轮次曲线如实全报（含第0轮直答），不挑峰值轮。"
+  ]
+}
